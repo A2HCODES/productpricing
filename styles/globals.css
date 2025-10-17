@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Adjust product image display to prevent cropping */
+.product-image {
+  width: 100px; /* Adjust width as needed */
+  height: 100px; /* Adjust height as needed */
+  object-fit: contain; /* Ensure the entire image is visible */
+  display: block;
+  margin: auto; /* Center the image within the cell */
+}
+
+/* Ensure product images are displayed fully without cropping and fit within the table cell */
+.table-cell img {
+  width: 100px; /* Increase width for better visibility */
+  height: 100px; /* Increase height for better visibility */
+  object-fit: contain; /* Ensure the entire image is visible without cropping */
+  display: block;
+  margin: auto; /* Center the image within the cell */
+}
+
+/* Adjust table cell dimensions to fit the image */
+.table-cell {
+  width: 120px; /* Slightly larger than image width */
+  height: 120px; /* Slightly larger than image height */
+  text-align: center;
+  vertical-align: middle;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  footer {
+    display: none;
+  }
+
+  button {
+    display: none;
+  }
+
+  h1.text-2xl {
+    display: none;
+  }
+
+  div.mb-4 {
+    display: none;
+  }
+
+  .flex.items-center.justify-between.mb-4 {
+    display: flex !important;
+  }
+}
